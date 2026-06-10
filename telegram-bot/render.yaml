@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: telegram-gemini-bot
+    runtime: python
+    buildCommand: pip install -r telegram-bot/requirements.txt
+    startCommand: gunicorn --worker-class sync --workers 1 --bind 0.0.0.0:$PORT --chdir telegram-bot bot:flask_app
+    envVars:
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: WEBHOOK_URL
+        sync: false
